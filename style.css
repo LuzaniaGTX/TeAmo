@@ -1,0 +1,455 @@
+/* ============ Paleta y tipografía ============ */
+:root {
+  --sky-1: #d9ebfb;
+  --sky-2: #bfdcf6;
+  --sky-3: #a9cdf0;
+
+  --pink-1: #fde8f0;
+  --pink-2: #fbd3e3;
+  --pink-3: #f4a9c6;
+  --pink-4: #ec8fb4;
+
+  --ink: #4b3a52;
+  --rose-ink: #8b4768;
+  --paper: #fffaf5;
+
+  --script: "Pinyon Script", "Snell Roundhand", "Brush Script MT", cursive;
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--serif);
+  color: var(--ink);
+  background:
+    radial-gradient(900px 520px at 18% 8%, #e8f3fd 0%, transparent 60%),
+    radial-gradient(800px 520px at 88% 92%, #c7dff7 0%, transparent 60%),
+    linear-gradient(160deg, var(--sky-1), var(--sky-2) 55%, var(--sky-3));
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+button { font: inherit; }
+
+:focus-visible {
+  outline: 3px solid #5b8fc9;
+  outline-offset: 3px;
+}
+
+/* ============ Escena del sobre ============ */
+.stage {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  padding: 24px;
+}
+
+.hint {
+  font-family: var(--script);
+  font-size: clamp(2.2rem, 8vw, 3.1rem);
+  line-height: 1.1;
+  text-align: center;
+  color: var(--ink);
+  transition: opacity 0.6s ease;
+}
+.hint.is-hidden { opacity: 0; }
+
+.envelope {
+  position: relative;
+  width: min(80vw, 360px);
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 1000px;
+  filter: drop-shadow(0 18px 22px rgba(90, 110, 170, 0.28));
+  animation: bob 3.6s ease-in-out infinite;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.env-back,
+.env-letter,
+.env-front,
+.env-flap,
+.env-seal {
+  position: absolute;
+  display: block;
+}
+
+.env-back {
+  inset: 0;
+  background: #f2b0cb;
+  border-radius: 8px;
+}
+
+.env-letter {
+  left: 7%;
+  right: 7%;
+  top: 6%;
+  height: 82%;
+  z-index: 2;
+  border-radius: 4px;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 16px, #f1dbe5 16px 17px);
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s;
+}
+
+.env-front {
+  inset: 0;
+  z-index: 3;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fbd3e3, #f9c6da);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+
+.env-flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 56%;
+  z-index: 4;
+  background: #f7bcd5;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.7s ease, z-index 0s 0.35s;
+}
+
+.env-seal {
+  left: 50%;
+  top: 56%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink-4);
+  color: #fff;
+  font-size: 20px;
+  box-shadow: 0 3px 8px rgba(139, 71, 104, 0.35);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Sobre abierto */
+.envelope.is-open { animation: none; cursor: default; }
+.envelope.is-open .env-seal { opacity: 0; transform: scale(0.4); }
+.envelope.is-open .env-flap { transform: rotateX(180deg); z-index: 1; }
+.envelope.is-open .env-letter { transform: translateY(-62%); }
+
+/* Sobre se va para dar paso a la carta */
+.envelope.is-gone {
+  opacity: 0;
+  transform: translateY(40px) scale(0.9);
+  pointer-events: none;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ============ Mensaje rosa (modal) ============ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(169, 205, 240, 0.35);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: fade 0.3s ease;
+}
+.modal-backdrop[hidden] { display: none; }
+
+.modal {
+  width: min(92vw, 390px);
+  padding: 30px 26px 28px;
+  border-radius: 24px;
+  text-align: center;
+  background: var(--pink-2);
+  box-shadow:
+    0 20px 50px rgba(120, 100, 160, 0.25),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+  animation: pop 0.45s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.modal-title {
+  font-family: var(--script);
+  font-size: 2.3rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.modal-note {
+  min-height: 1.6em;
+  margin: 8px 0 18px;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--rose-ink);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn {
+  min-width: 96px;
+  padding: 12px 30px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(139, 71, 104, 0.22); }
+.btn:active { transform: translateY(0); }
+
+.btn-yes { background: var(--pink-3); }
+.btn-no {
+  background: var(--pink-1);
+  box-shadow: inset 0 0 0 2px var(--pink-3);
+}
+
+/* El "No" escapa: se vuelve fijo y salta por la pantalla */
+.btn-no.is-running {
+  position: fixed;
+  z-index: 30;
+  transition: left 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), top 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.8) translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ============ La carta ============ */
+.letter-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  padding: 6vh 16px 120px;
+  perspective: 1400px;
+  -webkit-overflow-scrolling: touch;
+}
+.letter-wrap[hidden] { display: none; }
+
+.letter {
+  width: min(100%, 640px);
+  margin: 0 auto;
+  padding: clamp(34px, 7vw, 60px) clamp(28px, 7vw, 56px) clamp(36px, 7vw, 56px);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow:
+    0 24px 60px rgba(90, 110, 170, 0.28),
+    inset 0 0 0 10px var(--paper),
+    inset 0 0 0 11px #f1cddd;
+  transform-origin: 50% 0;
+  animation: unfold 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  outline: none;
+}
+
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(24vh) scale(0.4) rotateX(55deg); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+.letter-title {
+  margin-bottom: 1.4rem;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 9vw, 3.4rem);
+  line-height: 1.1;
+  color: var(--rose-ink);
+}
+
+.letter-body p {
+  margin-bottom: 1.1em;
+  font-size: clamp(1.02rem, 2.6vw, 1.12rem);
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+
+.letter-sign {
+  margin-top: 1.6rem;
+  text-align: right;
+  font-family: var(--script);
+  font-size: 2.2rem;
+  line-height: 1.2;
+  color: var(--rose-ink);
+}
+
+/* ============ Foto ============ */
+.photo {
+  width: min(100%, 340px);
+  margin: 2.6rem auto 0;
+  padding: 12px 12px 14px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(90, 110, 170, 0.22);
+  transform: rotate(-1.5deg);
+}
+
+.photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--pink-1);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--rose-ink);
+  border: 2px dashed var(--pink-3);
+}
+.photo-frame.has-photo .photo-placeholder { display: none; }
+
+.photo figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--script);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--rose-ink);
+}
+
+/* ============ Fotos en ciclo (se apilan y se desvanecen) ============ */
+.photo-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.photo-slide.is-active { opacity: 1; }
+
+/* ============ Reproductor de música ============ */
+.player {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 40;
+  width: min(94vw, 400px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px 8px 10px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: var(--pink-2);
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgba(90, 110, 170, 0.28);
+}
+.player[hidden] { display: none; }
+
+.player-btn {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--rose-ink);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.player-btn:hover { background: rgba(255, 255, 255, 0.55); }
+.player-btn:active { transform: scale(0.92); }
+.player-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+.player-play { background: var(--pink-3); color: #fff; width: 42px; height: 42px; }
+.player-play:hover { background: var(--pink-4); }
+.player-play .ico-pause { display: none; }
+.player.is-playing .player-play .ico-play { display: none; }
+.player.is-playing .player-play .ico-pause { display: block; }
+
+.player.is-single #prevBtn,
+.player.is-single #nextBtn { display: none; }
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+}
+.player-note { color: var(--rose-ink); font-size: 1.1rem; }
+.player.is-playing .player-note { animation: bounce-note 1s ease-in-out infinite; }
+.player-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--ink);
+}
+
+@keyframes bounce-note {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* ============ Corazoncitos ============ */
+.heart {
+  position: fixed;
+  z-index: 100;
+  color: #e0202f;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(-50%, -50%);
+  animation: heart-fly 1.2s ease-out forwards;
+}
+
+@keyframes heart-fly {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+  70% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot));
+  }
+}
+
+/* ============ Movimiento reducido ============ */
+@media (prefers-reduced-motion: reduce) {
+  .envelope { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

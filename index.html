@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para ti</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Escena inicial: sobre cerrado -->
+  <main class="stage">
+    <p class="hint" id="hint"></p>
+
+    <button class="envelope" id="envelope" type="button" aria-label="Abrir el sobre">
+      <span class="env-back"></span>
+      <span class="env-letter"></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal" aria-hidden="true">♥</span>
+    </button>
+  </main>
+
+  <!-- Mensaje rosa: ¿quieres leerla? -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <p class="modal-title" id="modalTitle"></p>
+      <p class="modal-note" id="modalNote" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button class="btn btn-yes" id="yesBtn" type="button">Sí</button>
+        <button class="btn btn-no" id="noBtn" type="button">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- La carta abierta -->
+  <section class="letter-wrap" id="letterWrap" hidden>
+    <article class="letter" id="letter" tabindex="-1">
+      <h1 class="letter-title" id="letterTitle"></h1>
+      <div class="letter-body" id="letterBody"></div>
+      <p class="letter-sign" id="letterSign"></p>
+
+      <figure class="photo">
+        <div class="photo-frame" id="photoFrame">
+          <div class="photo-placeholder">Aquí va nuestra foto</div>
+        </div>
+        <figcaption id="photoCaption"></figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <!-- Música -->
+  <div class="player" id="player" hidden>
+    <button class="player-btn" id="prevBtn" type="button" aria-label="Canción anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
+    </button>
+    <button class="player-btn player-play" id="playBtn" type="button" aria-label="Pausar">
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <button class="player-btn" id="nextBtn" type="button" aria-label="Siguiente canción">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
+    </button>
+    <div class="player-info">
+      <span class="player-note" aria-hidden="true">♪</span>
+      <span class="player-title" id="trackTitle" aria-live="polite"></span>
+    </div>
+  </div>
+  <audio id="bgm" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
